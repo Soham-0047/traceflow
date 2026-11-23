@@ -83,7 +83,16 @@ const IMPACT: Signal[] = [
   // (ghosts' state-verb sibling). Each keeps the be/get auxiliary the
   // if-lane requires, so bare "silent"/"quiet"/"sidelined" fragments stay
   // out.
-  { re: /\bif\b[^.?!]{0,48}\b(?:leaves|leaving|left|departs|departed|quit|quits|resigns|resigned|retires|retired|is unavailable|becomes unavailable|is out sick|gets sick|falls ill|is off sick|is\s+(?:hospitali[sz]ed)|gets?\s+sidelined|gets?\s+headhunted|moves\s+abroad|relocates?|gets?\s+decommissioned|goes\s+(?:silent|quiet)|is out of office|calls in sick|is on vacation|is on leave|goes on leave|is away|will be away|got hit|gets hit|changes|changed|walks\s+off\s+the\s+job|ghosts?\s+(?:us|the\s+team)|gets?\s+pulled\s+onto\s+(?:another|a\s+different|another\s+team)|gets?\s+reassigned|got\s+reassigned|(?:is|goes)\s+on\s+(?:parental|maternity|paternity)\s+leave|(?:is|goes)\s+on\s+sabbatical|takes\s+(?:an?\s+)?(?:(?:parental|maternity|paternity)\s+)?leave|takes\s+(?:an?\s+)?sabbatical|(?:is|gets?|got|was|were)\s+poached|(?:is|gets?|got|was|were)\s+(?:cancelled|canceled|reversed|superseded|descoped|dropped|deprioritized|shelved|paused))\b/i, weight: 3 },
+  // Session 20: the removal-hypothetical shapes — "gets frozen out",
+  // "gets pushed out", "gets managed out" (the organizational removal
+  // family, each keeping its get-auxiliary), "is benched" (removed from
+  // play), "gets seconded" (loaned to another team — the transfer family),
+  // "goes part-time", "reduces their/her/his hours", "goes dark" and
+  // "gets pulled into the incident rotation" (availability reductions),
+  // and "rots on the vine" (the decay idiom an epic can carry, POS-gated
+  // as a verb so the noun senses stay out). All inside the if-lane, so
+  // bare fragments ("part-time work", "the vine") cannot fire.
+  { re: /\bif\b[^.?!]{0,48}\b(?:leaves|leaving|left|departs|departed|quit|quits|resigns|resigned|retires|retired|is unavailable|becomes unavailable|is out sick|gets sick|falls ill|is off sick|is\s+(?:hospitali[sz]ed)|gets?\s+sidelined|gets?\s+headhunted|moves\s+abroad|relocates?|gets?\s+decommissioned|goes\s+(?:silent|quiet|dark)|is\s+benched|gets?\s+(?:frozen|pushed|managed)\s+out|gets?\s+seconded|goes\s+part-time|reduces?\s+(?:their|her|his)\s+hours|gets?\s+pulled\s+into\s+(?:the\s+)?(?:incident|on-?call)\s+rotation|rots\s+on\s+the\s+vine|is out of office|calls in sick|is on vacation|is on leave|goes on leave|is away|will be away|got hit|gets hit|changes|changed|walks\s+off\s+the\s+job|ghosts?\s+(?:us|the\s+team)|gets?\s+pulled\s+onto\s+(?:another|a\s+different|another\s+team)|gets?\s+reassigned|got\s+reassigned|(?:is|goes)\s+on\s+(?:parental|maternity|paternity)\s+leave|(?:is|goes)\s+on\s+sabbatical|takes\s+(?:an?\s+)?(?:(?:parental|maternity|paternity)\s+)?leave|takes\s+(?:an?\s+)?sabbatical|(?:is|gets?|got|was|were)\s+poached|(?:is|gets?|got|was|were)\s+(?:cancelled|canceled|reversed|superseded|descoped|dropped|deprioritized|shelved|paused))\b/i, weight: 3 },
   // The when-lane: same hypothetical as the if-lane, but anchored by "when"
   // or "before". Extended in session 12 from pronouns-only ("before he
   // leaves") to any subject ("when alex is out of office"): the lazy filler
@@ -145,6 +154,26 @@ const IMPACT: Signal[] = [
   // the domino effect of the queue decision?" is the decision's blast
   // radius in cascade vocabulary, exactly like ripple/knock-on/second-order.
   { re: /\bdomino\s+effects?\b/i, weight: 3 },
+  // Session 20: the cascade family completes — "butterfly effect(s)",
+  // "cascading effect(s)" and "chain reaction" are the same blast-radius
+  // ask in cascade vocabulary, and "blast area" is the radius synonym
+  // ("what is the blast area of the auth epic?"). Each is phrase-tight so
+  // near-misses keep refusing: a bare "butterfly" (an insect question) and
+  // a bare "cascade" (a waterfall question) carry no effect/reaction noun.
+  { re: /\b(?:butterfly|cascading)\s+effects?\b/i, weight: 3 },
+  { re: /\bchain\s+reactions?\b/i, weight: 3 },
+  { re: /\bblast\s+areas?\b/i, weight: 3 },
+  // Session 20: the possessive-coverage lane — "who picks up priya's work?",
+  // "who picks up sam's slack?", "who absorbs priya's workload?" ask for the
+  // named person's blast radius without any if/when/while anchor: the
+  // hypothetical rides the possessive instead of a conjunction. The lane
+  // REQUIRES the possessive 's between a pickup/absorption verb and a
+  // work/slack/workload noun, so "who picks up the slack?" (no named person)
+  // keeps refusing, "who picks up the work?" is a plain factual question,
+  // and the imperative ("pick up the slack on payments") never matches the
+  // who-question shape the matcher's person lane resolves. Mirrors the
+  // session-15 during-possessive lane's construction.
+  { re: /\b(?:picks?\s+up|absorbs?)\s+[a-z]+['’]s\s+(?:work|slack|workload|load|tasks?)\b/i, weight: 3 },
   // Who-needs-to-know wording: "who needs to be in the loop on the payments
   // work?" asks for the blast radius report's who-needs-to-know section —
   // epic, decision or person. Needs/must/should + be keeps it a question
@@ -347,6 +376,35 @@ const TOP_RISKS: Signal[] = [
   { re: /\bhas\s+no\s+backup\s+on\s+(?:this|the)\s+team\b|\bhas\s+no\s+backup\b/i, weight: 3 },
   { re: /\bunderstud(?:y|ies)\s+for\s+nobody\b/i, weight: 3 },
   { re: /\bcollapse(?:s|d)?\s+without\b/i, weight: 3 },
+  // Session 20 frontier closures: the twenty-one leftover ranking metaphors,
+  // each phrase-tight so near-miss wordings keep refusing. The shadow-
+  // infrastructure family ("keeps the lights on", "the plumbing behind
+  // everything", "invisible work", "cleanup crew"); the heroic family ("last
+  // line of defense", "firefighter", "saves us every single sprint"); the
+  // dedication superlatives with their role-noun anchors (dedicated /
+  // committed / dependable — the bare "who is the most dedicated?" stays
+  // out, effort without a role noun); the in-the-room idiom ("who do you
+  // want in the room when things break?"); and the knowledge-holder
+  // metaphors (shadow architect, wizard of / for a domain, oracle for a
+  // domain, walking wiki, human database, "remembers why", the possessive
+  // team's-memory — each with its of/for/possessive anchor so bare
+  // "wizard"/"oracle"/"wiki"/"database" questions keep refusing).
+  { re: /\bkeeps?\s+the\s+lights\s+on\b/i, weight: 3 },
+  { re: /\b(?:the\s+)?plumbing\s+behind\s+(?:everything|the\s+(?:team|org|company))\b/i, weight: 3 },
+  { re: /\binvisible\s+work\b/i, weight: 3 },
+  { re: /\bcleanup\s+crew\b/i, weight: 3 },
+  { re: /\blast\s+lines?\s+of\s+defense\b/i, weight: 3 },
+  { re: /\bfirefighter\b/i, weight: 3 },
+  { re: /\bsaves?\s+us\s+every\s+(?:single\s+)?(?:sprint|week|month|quarter)\b/i, weight: 3 },
+  { re: /\bmost\s+(?:dedicated|committed|dependable)\s+(?:person|people|engineer|member|teammate|employee|player)s?\b/i, weight: 3 },
+  { re: /\bwho\s+(?:do|does)\s+(?:you|we)\s+want\s+in\s+the\s+room\b/i, weight: 3 },
+  { re: /\bshadow\s+(?:architect|engineer|operator)\b/i, weight: 3 },
+  { re: /\bwizard\s+of\s+(?:the|this|our)\b|\bwizard\s+for\s+(?:the|this|our)\b/i, weight: 3 },
+  { re: /\boracle\s+for\s+(?:the|this|our)\b|\boracle\s+of\s+(?:the|this|our)\b/i, weight: 3 },
+  { re: /\bwalking\s+wiki\b/i, weight: 3 },
+  { re: /\bhuman\s+(?:database|encyclopedia|archive)\b/i, weight: 3 },
+  { re: /\bremembers?\s+why\s+(?:we|the\s+team|they)\b/i, weight: 3 },
+  { re: /\b(?:team|org|company|department)'?s?\s+memory\b|\bthe\s+team'?s\s+memory\b/i, weight: 3 },
   { re: /\bat\s+risk\b/i, weight: 2 },
   { re: /\brisks?\b|\bexposure\b|\bexposed\b/i, weight: 2 },
   { re: /\brank(?:ed|ing|s)?\b/i, weight: 1 },

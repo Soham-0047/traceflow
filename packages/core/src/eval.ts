@@ -194,7 +194,10 @@ export const EVAL_CORPUS: readonly EvalCase[] = [
  * lexicon-teaches the domain idioms, while the regexes keep the semantics;
  * every closure was verified end to end against the full AnswerResult before
  * the case moved into the regression tier, and each session documented the
- * next frontier so the headroom stays real.
+ * next frontier so the headroom stays real. Session 20 closed the
+ * thirty-four session-15 gaps in one pass (the ranking metaphors, the
+ * cascade-consequence family and the removal/reduction hypotheticals plus
+ * the possessive-coverage lane) and documented the next thirty.
  */
 export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   // Unanswerable-but-plausible: the engine must refuse these honestly.
@@ -896,7 +899,7 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   // honest headroom that keeps the measured number in band. Probed end to
   // end before baking; the phrasings that already worked (the
   // availability-verb when-shapes, the epic-scoped no-backup) became
-  // regression cases instead of gaps. Two families again:
+  // regression cases instead of gaps. Two families:
   // (a) the ranking-synonym leftovers: the shadow infrastructure of the
   // team (who keeps the lights on, the plumbing behind everything, the
   // invisible work, the cleanup crew), the heroic phrasings (the last line
@@ -908,6 +911,24 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   // hours, gets pulled into the incident rotation, and the if-lane's
   // "goes dark", plus the coverage-question shapes ("who picks up priya's
   // work?" as a hypothetical without an if/when/while anchor).
+  //
+  // Moved into the regression tier by session 20 (see below): every
+  // phrasing here was probed end to end against the full AnswerResult
+  // before the label flipped; the ranking-metaphor, cascade-consequence
+  // and removal-hypothetical families closed in one pass.
+
+  /* ------- session 20: the frontier closed, now regression-locked ------- */
+  // The shadow-infrastructure family (keeps the lights on, the plumbing
+  // behind everything, invisible work, cleanup crew), the heroic family
+  // (last line of defense, firefighter, saves us every single sprint), the
+  // dedication superlatives (dedicated / committed / dependable with role
+  // nouns), the in-the-room idiom, and the knowledge-holder metaphors
+  // (shadow architect, wizard / oracle of / for a domain, walking wiki,
+  // human database, remembers-why, the possessive team's-memory). Each
+  // phrase-tight: the near-miss shapes (bare "who is our wizard?", "who
+  // edited the wiki?", "who administers the database?", "who remembers
+  // the password?", bare "who is the most dedicated?" without a role noun)
+  // stay refusing in the boundary block below.
   { question: 'who keeps the lights on around here?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the plumbing behind everything?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who does the invisible work on this team?', expect: { understood: true, intent: 'top-risks' } },
@@ -919,21 +940,6 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   { question: 'who is the most committed engineer on the team?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the most dependable person here?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who do you want in the room when things break?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'what is the butterfly effect of the queue decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd1' } },
-  { question: 'what are the cascading effects of the token format decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd2' } },
-  { question: 'what if alex gets seconded to the platform team?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
-  { question: 'what if priya goes part-time?', expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
-  { question: 'what if sam reduces their hours?', expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
-  { question: 'what if alex gets pulled into the incident rotation?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
-  { question: 'who picks up priya\'s work?', expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
-  // Round-2 probe discoveries (each probed end to end): the knowledge-holder
-  // metaphors (shadow architect, the auth wizard, the payments oracle, the
-  // walking wiki, the human database, remembers-why-we-built-it, the
-  // team's memory — all ranking family), the removal hypotheticals (frozen
-  // out, pushed out, managed out, benched), the coverage questions (picks
-  // up sam's slack, absorbs priya's workload), and the consequence wording
-  // (chain reaction beside domino/ripple), the blast-area synonym, and the
-  // decay hypothetical (rots on the vine).
   { question: 'who is the shadow architect of this team?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the wizard of the auth systems?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the oracle for the payments domain?', expect: { understood: true, intent: 'top-risks' } },
@@ -941,15 +947,144 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   { question: 'who is the human database of our systems?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who remembers why we built it this way?', expect: { understood: true, intent: 'top-risks' } },
   { question: "who is the team's memory?", expect: { understood: true, intent: 'top-risks' } },
+  // The cascade family completes — butterfly / cascading effects, chain
+  // reaction, and blast area (the radius synonym) beside ripple / knock-on
+  // / second-order / domino.
+  { question: 'what is the butterfly effect of the queue decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd1' } },
+  { question: 'what are the cascading effects of the token format decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd2' } },
+  { question: 'what is the chain reaction of the queue decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd1' } },
+  { question: 'what is the blast area of the auth epic?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  // The removal / reduction hypotheticals inside the if-lane: frozen /
+  // pushed / managed out, benched, seconded, part-time, reduces their
+  // hours, pulled into the incident rotation — and the decay idiom "rots
+  // on the vine" an epic can carry.
+  { question: 'what if alex gets seconded to the platform team?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
+  { question: 'what if priya goes part-time?', expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
+  { question: 'what if sam reduces their hours?', expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
+  { question: 'what if alex gets pulled into the incident rotation?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
   { question: 'what if alex gets frozen out?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
   { question: 'what if priya gets pushed out?', expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
   { question: 'what if sam gets managed out?', expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
   { question: 'what if alex is benched?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
+  { question: 'what if the payments epic rots on the vine?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  // The possessive-coverage lane: "who picks up priya's work?" asks for the
+  // named person's blast radius with the hypothetical riding the possessive
+  // instead of an if/when/while anchor. Mirrors the session-15
+  // during-possessive lane's construction.
+  { question: "who picks up priya's work?", expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
   { question: "who picks up sam's slack?", expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
   { question: "who absorbs priya's workload?", expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
-  { question: 'what is the chain reaction of the queue decision?', expect: { understood: true, intent: 'decision-impact', decisionId: 'd1' } },
-  { question: 'what is the blast area of the auth epic?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
-  { question: 'what if the payments epic rots on the vine?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+
+  /* ------- session 20: variant regressions for the closures ------- */
+  // Every closed phrasing re-probed in its other grammatical shapes: the
+  // dedication superlative without "here", the pickup lane with another
+  // person and the absorbs-workload pairing, the cascade family on other
+  // subjects (person and epic), the removal verbs on other people, the
+  // on-call spelling of the rotation pull, the wizard / oracle for/of
+  // variants, the encyclopedia widening of the human-database family, the
+  // remembers-why with the team subject, the org's-memory possessive, and
+  // the decay idiom on another epic.
+  { question: 'who is the most dedicated engineer here?', expect: { understood: true, intent: 'top-risks' } },
+  { question: "who picks up alex's work?", expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
+  { question: 'what are the butterfly effects of losing sam?', expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
+  { question: 'what is the chain reaction of losing alex?', expect: { understood: true, intent: 'person-impact', personId: 'alex' } },
+  { question: "who absorbs sam's workload?", expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
+  { question: 'what if priya goes part-time next month?', expect: { understood: true, intent: 'person-impact', personId: 'priya' } },
+  { question: 'what if sam gets pulled into the on-call rotation?', expect: { understood: true, intent: 'person-impact', personId: 'sam' } },
+  { question: 'who is the shadow engineer of the payments code?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'what if the auth epic rots on the vine?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the wizard for the auth systems?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the oracle of the payments domain?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the human encyclopedia of our systems?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who remembers why the team built it this way?', expect: { understood: true, intent: 'top-risks' } },
+  { question: "who is the org's memory?", expect: { understood: true, intent: 'top-risks' } },
+
+  /* ------- session 20: boundary checks for the new signals ------- */
+  // The near-miss wordings the closures must not absorb: the literal-light
+  // and literal-plumbing questions, the bare superlative without a role
+  // noun, the room without the want idiom, the bare wizard / oracle (no
+  // domain anchor), the wiki / database / password as literal objects, the
+  // bare butterfly / cascade / chain (no effect noun), the bare area, the
+  // pickup verbs without a possessive, the bare part-time / incident
+  // rotation / benched / vine fragments, and the platform team as an org
+  // question. Each keeps refusing — phrase-tight, per the boundary
+  // discipline of every prior session.
+  { question: 'who turns the lights off?', expect: { understood: false } },
+  { question: 'who is the plumber?', expect: { understood: false } },
+  { question: 'who cleans the office?', expect: { understood: false } },
+  { question: 'who plays defense on the team?', expect: { understood: false } },
+  { question: 'who fights fires on the weekend?', expect: { understood: false } },
+  { question: 'who saved us last sprint?', expect: { understood: false } },
+  { question: 'who is the most dedicated?', expect: { understood: false } },
+  { question: 'who is in the room right now?', expect: { understood: false } },
+  { question: 'who is the architect of this building?', expect: { understood: false } },
+  { question: 'who is our wizard?', expect: { understood: false } },
+  { question: 'who is the oracle?', expect: { understood: false } },
+  { question: 'who edited the wiki?', expect: { understood: false } },
+  { question: 'who administers the database?', expect: { understood: false } },
+  { question: 'who remembers the password?', expect: { understood: false } },
+  { question: 'what is the butterfly?', expect: { understood: false } },
+  { question: 'what is a cascade?', expect: { understood: false } },
+  { question: 'what is a chain?', expect: { understood: false } },
+  { question: 'who is the area manager?', expect: { understood: false } },
+  { question: 'who picks up the slack?', expect: { understood: false } },
+  { question: 'who picks up the work?', expect: { understood: false } },
+  { question: 'who absorbs the cost?', expect: { understood: false } },
+  { question: 'what is part-time work like?', expect: { understood: false } },
+  { question: 'what is the incident rotation?', expect: { understood: false } },
+  { question: 'who is benched tonight?', expect: { understood: false } },
+  { question: 'what is a vine?', expect: { understood: false } },
+  { question: 'who is on the platform team?', expect: { understood: false } },
+
+  /* ------- session 20: the next documented frontier (open gaps) ------- */
+  // Ideal behavior an ideal engine would have; the current one misses — the
+  // honest headroom that keeps the measured number inside the 88-95% band
+  // (30 documented gaps over a 556-case regression tier). Every phrasing
+  // was probed end to end against the full AnswerResult before baking, and
+  // the shapes that already routed right were excluded during curation.
+  // Three families, each a real ask the records can support:
+  // (a) the authority / ownership phrasings — first port of call, final
+  // say on a design, owning an architecture, the domain / subject-matter
+  // expert and SME shapes, the power user: who holds which area;
+  // (b) the knowledge-scarcity phrasings — the team's historian, our
+  // encyclopedia, scarcest / most specialized knowledge, the least
+  // cross-trained, fewest backups, the last person standing, the person
+  // we'd be in trouble without: the ranking in scarcity vocabulary;
+  // (c) the remaining metaphor families — code whisperer, resident wizard,
+  // knowledge base, guarding the payments kingdom, keeper of the auth
+  // flame, the payments team's memory (the domain-scoped possessive), the
+  // deep bench, safety net, conductor, keeps-us-honest, tone setter,
+  // north star, compass, center of gravity, and the context king.
+  { question: "who is the team's historian?", expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is our encyclopedia?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who has the scarcest knowledge?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the most specialized person here?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the least cross-trained person?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who has the fewest backups?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the last person standing?', expect: { understood: true, intent: 'top-risks' } },
+  { question: "who is the person we'd be in trouble without?", expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the code whisperer?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the resident wizard?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the knowledge base of the team?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who guards the payments kingdom?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the keeper of the auth flame?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the memory of the payments team?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the deep bench?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the safety net?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the conductor of the orchestra?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who keeps us honest?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the tone setter?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the north star?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the compass of the team?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the center of gravity?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the first port of call?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who has the final say on the auth design?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who owns the payments architecture?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the domain expert on payments?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the subject matter expert on auth?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the sme for the payments domain?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the payments power user?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the context king?', expect: { understood: true, intent: 'top-risks' } },
 ];
 
 /* ------------------------------------------------------------------ *

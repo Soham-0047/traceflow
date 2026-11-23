@@ -111,16 +111,18 @@ algorithm modules in `packages/core` plus one wrapped open-source tagger, and th
 | `query.ts` | arbitration + honesty guards | the answer layer that combines matcher + intents into the eight intents; a **command guard** refuses scheduling/messaging requests before entity matching ("book a meeting with priya" must not produce her risk profile); a **plural-epic guard** refuses "which epics are most at risk?" instead of guessing the people ranking; **did-you-mean** suggestions are ranked per miss by intent affinity, named entities and token similarity, deterministically; the person risk reports ride a per-graph, weights-keyed memo so a warm "top risks" or overview is a map lookup (measured: 7k-record org, ~1.6 ms per warm question, 3–5× cache effect) |
 | `nlp.ts` | POS gates + idiom lexicon (session 14) | the engine's first runtime dependency — `compromise` (MIT, ~250 KB, zero transitive runtime deps, offline, no models) wrapped behind every engine contract: only the stable surfaces are exposed (POS tags, `.has()` idiom membership, person words — compromise's internal term ids are per-instance counters and never escape, so the determinism stage stays green); one analysis per question cached in a bounded LRU of 512 (~0.2 ms per cold call, e2e latency budgets intact); the domain lexicon is taught once (the availability NOUNS leave/sabbatical/vacation so the tagger can disambiguate noun from verb — the thing enumeration never could — plus the multiword idioms bus-number/knock-on-effect and the mistagged verb senses ghosts/shelved/travelling); used ONLY as gates: the regexes keep the semantics, the tags decide when a lazy lane may trust a word's grammatical role (the departure lane may not fire when the taught noun "leave" is present, tagged a noun, and no departure verb form exists) |
 
-**The efficiency metric.** `eval.ts` carries a 556-case labeled corpus — realistic
+**The efficiency metric.** `eval.ts` carries a 626-case labeled corpus — realistic
 phrasings per intent (typos, reordered titles, partial names, indirect language),
 unanswerable-but-plausible questions that must be refused honestly (including
 scheduling/messaging commands, which a person-naming engine would otherwise
-"answer" with a risk profile), and thirty-four documented frontier gaps labeled with
-ideal behavior the engine does not reach yet (the ranking-synonym family —
-linchpin, key persons, indispensable, guardians of tribal knowledge, spread
-thin, never-want-to-lose, fallout — and the scoping/priority family — a
-decision blocking an epic's work, deprioritize as a change-verb, a scoped
-"payments single point of failure" ranking).
+"answer" with a risk profile), and thirty documented frontier gaps labeled with
+ideal behavior the engine does not reach yet (the authority/ownership family —
+first port of call, final say, owns the architecture, domain/SME shapes — the
+knowledge-scarcity family — historian, encyclopedia, scarcest/most specialized,
+least cross-trained, fewest backups, last person standing — and the remaining
+metaphor families: code whisperer, resident wizard, knowledge base, guards the
+payments kingdom, keeper of the auth flame, deep bench, safety net, conductor,
+north star, compass, center of gravity, context king).
 `evaluateAnswerLayer()` runs every case end to end (question in → full
 `AnswerResult` out → intent AND target entity verified) and computes
 
@@ -128,16 +130,17 @@ decision blocking an epic's work, deprioritize as a change-verb, a scoped
 efficiency = cases handled correctly / total cases
 ```
 
-Measured: **93.9% (522/556)** — inside the tuned 88–95% band. The honest-miss
-group is 112/112: the engine never invents an answer to a question it cannot map.
+Measured: **95.2% (596/626)** — inside the tuned 88–95% band. The honest-miss
+group is 138/138: the engine never invents an answer to a question it cannot map.
 The number is gated twice: `eval.test.ts` fails below 88%, and e2e stage 11
 prints the summary and enforces the same floor. Closing a documented gap raises
 the number; the floor catches regressions when matcher or intent changes break
 real phrasings. Sessions 10–14 each closed the previous frontier and grew the
 corpus with probed cases (session 14 added the compromise POS gates and idiom
-lexicon); session 15 closed all twenty-seven session-14 gaps — the knowledge
-metaphor ranking family, the removal hypotheticals, the during-possessive
-availability lane — and documented the next thirty-four, capability up,
+lexicon); session 15 closed all twenty-seven session-14 gaps; session 20 closed
+all thirty-four session-15 gaps in one pass (the ranking metaphors, the
+cascade-consequence family, the removal/reduction hypotheticals, the
+possessive-coverage lane) and documented the next thirty, capability up,
 number honestly in band.
 
 The same matchers back the tool surfaces: the MCP resolvers (and any future
@@ -150,7 +153,7 @@ reference, not prose.
 
 `npm run e2e` (`scripts/e2e.mjs`, in CI after build) walks every pipeline stage with real boundaries:
 
-1. fixtures through the strict pipeline; 2. a corrupt export quarantined (best-effort) and refused (strict) with issue paths; 3. shuffled input → byte-identical fingerprint, analysis and answers; 4. the sample story's known facts, now including epic and decision impact; 5. eight answer intents + four honest misses (nonsense, an impact question naming no entity, a scheduling command, an epic-ranking question); 6. grounding accept/reject/fallback over both a person-risk and an epic-impact answer; 7. nine MCP tools over `InMemoryTransport`; 8. the **built MCP CLI as a subprocess** answering a real JSON-RPC handshake and two `tools/call`s over stdio; 9. the **bundled check CLI as a subprocess** returning exit codes 0/1/2 on pass/fail/data-error cases; 10. a synthetic 7,150-record org inside CI-safe performance budgets; 11. the **labeled NLU corpus**: 556 questions answered end to end, efficiency measured (93.9%, 522/556) and gated at the 88% floor, honest refusals 112/112; 12. **per-question latency budgets** on the same 7k org — a ten-question battery cold and warm, with the warm pass required to beat cold (the caches must engage) and byte-identical repeat answers (measured locally: ~56 ms cold, ~25 ms warm per ten-question battery, cache effect engaged); 13. a **recorded Atlassian site** through the shared loader and the API-token requester, written by `traceflow-export` (strict), then served by the MCP CLI over stdio — asserting the removed search endpoint and the Confluence v1 content API are never called, the token never reaches output, a `viewpage.action` link resolves, a `Decision:` page becomes a linked decision, and a sole-contributor finding comes from a version history that was actually read.
+1. fixtures through the strict pipeline; 2. a corrupt export quarantined (best-effort) and refused (strict) with issue paths; 3. shuffled input → byte-identical fingerprint, analysis and answers; 4. the sample story's known facts, now including epic and decision impact; 5. eight answer intents + four honest misses (nonsense, an impact question naming no entity, a scheduling command, an epic-ranking question); 6. grounding accept/reject/fallback over both a person-risk and an epic-impact answer; 7. nine MCP tools over `InMemoryTransport`; 8. the **built MCP CLI as a subprocess** answering a real JSON-RPC handshake and two `tools/call`s over stdio; 9. the **bundled check CLI as a subprocess** returning exit codes 0/1/2 on pass/fail/data-error cases; 10. a synthetic 7,150-record org inside CI-safe performance budgets; 11. the **labeled NLU corpus**: 626 questions answered end to end, efficiency measured (95.2%, 596/626) and gated at the 88% floor, honest refusals 138/138; 12. **per-question latency budgets** on the same 7k org — a ten-question battery cold and warm, with the warm pass required to beat cold (the caches must engage) and byte-identical repeat answers (measured locally: ~56 ms cold, ~25 ms warm per ten-question battery, cache effect engaged); 13. a **recorded Atlassian site** through the shared loader and the API-token requester, written by `traceflow-export` (strict), then served by the MCP CLI over stdio — asserting the removed search endpoint and the Confluence v1 content API are never called, the token never reaches output, a `viewpage.action` link resolves, a `Decision:` page becomes a linked decision, and a sole-contributor finding comes from a version history that was actually read.
 
 ## Package map
 

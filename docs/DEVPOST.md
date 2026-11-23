@@ -61,8 +61,8 @@ connected.
 - **Current APIs:** Jira's enhanced JQL search and the Confluence v2 API, with paging guards
   and coverage rules. For example, a page is only reported as having a sole contributor when
   its edit history was actually read.
-- **Measured understanding:** the answer layer is scored on a 556-question labeled corpus at
-  93.9%, gated in CI at 88%. It refuses all 112 unanswerable questions honestly.
+- **Measured understanding:** the answer layer is scored on a 626-question labeled corpus at
+  95.2%, gated in CI at 88%. It refuses all 138 unanswerable questions honestly.
 
 ## Challenges
 
