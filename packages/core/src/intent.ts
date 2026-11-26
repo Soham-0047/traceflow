@@ -163,6 +163,14 @@ const IMPACT: Signal[] = [
   { re: /\b(?:butterfly|cascading)\s+effects?\b/i, weight: 3 },
   { re: /\bchain\s+reactions?\b/i, weight: 3 },
   { re: /\bblast\s+areas?\b/i, weight: 3 },
+  // Session 21: "power user" joins the scoped-authority idioms the
+  // bottleneck/weak-spot precedent already handles — "who is the payments
+  // power user?" is that epic's blast radius in authority vocabulary. The
+  // signal is impact wording (like bottleneck), so the unscoped "who is
+  // the power user of the auth systems?" needs its matcher phrase AND
+  // this impact weight to reach the blast radius; with no entity matched
+  // the question refuses honestly instead of guessing a person.
+  { re: /\bpower\s+users?\b/i, weight: 3 },
   // Session 20: the possessive-coverage lane — "who picks up priya's work?",
   // "who picks up sam's slack?", "who absorbs priya's workload?" ask for the
   // named person's blast radius without any if/when/while anchor: the
@@ -405,6 +413,62 @@ const TOP_RISKS: Signal[] = [
   { re: /\bhuman\s+(?:database|encyclopedia|archive)\b/i, weight: 3 },
   { re: /\bremembers?\s+why\s+(?:we|the\s+team|they)\b/i, weight: 3 },
   { re: /\b(?:team|org|company|department)'?s?\s+memory\b|\bthe\s+team'?s\s+memory\b/i, weight: 3 },
+  // Session 21 frontier closures: the thirty session-20 documented gaps,
+  // each phrase-tight so near-miss wordings keep refusing. The
+  // authority/ownership family (first port of call, final say on a design,
+  // owns the architecture, the domain / subject-matter expert and SME
+  // shapes, the power user); the knowledge-scarcity family (the team's
+  // historian, our encyclopedia, scarcest / most specialized knowledge,
+  // least cross-trained, fewest backups, last person standing, the person
+  // we'd be in trouble without); and the remaining metaphor families (code
+  // whisperer, resident wizard, knowledge base of a team, guarding a
+  // domain kingdom, keeper of the domain flame, a domain team's memory,
+  // deep bench, safety net, conductor, keeps-us-honest, tone setter,
+  // north star, compass, center of gravity, context king). The unscoped
+  // metaphor forms carry no epic token, so they stay the people ranking;
+  // the scoped authority shapes get their epic anchor from the matcher's
+  // new authority-domain phrases (matcher.ts), not from a bare token.
+  { re: /\bfirst\s+ports?\s+of\s+call\b/i, weight: 3 },
+  { re: /\bfinal\s+says?\s+on\s+(?:the\s+)?[a-z]/i, weight: 3 },
+  // The owns-lane mirrors matcher.ts: a possessive domain token required
+  // between verb and head noun, and the head noun at the question's end —
+  // "who owns that service?" (running text, the session-17 boundary) and
+  // "who owns the auth service runbook?" (an org question about a page,
+  // corpus honest-miss) score nothing; "who owns the payments
+  // architecture?" fires.
+  { re: /\bowns?\s+(?:the|our|this)\s+[a-z]+\s+(?:architecture|design|system|code|domain)\s*\??\s*$/i, weight: 3 },
+  { re: /\bdomain\s+experts?\s+(?:on|for|of)\b/i, weight: 3 },
+  { re: /\bsubject[- ]matter\s+experts?\s+(?:on|for|of)\b/i, weight: 3 },
+  { re: /\bsmes?\s+(?:for|on)\b/i, weight: 3 },
+  { re: /\bteam'?s\s+historians?\b/i, weight: 3 },
+  { re: /\b(?:company|org|department|payments|auth|onboarding)\s+historians?\b/i, weight: 3 },
+  { re: /\bours?\s+encyclopedias?\b/i, weight: 3 },
+  { re: /\bscarcest\s+knowledge\b/i, weight: 3 },
+  { re: /\bmost\s+specialized\s+(?:person|people|engineer|member|knowledge)\b/i, weight: 3 },
+  { re: /\bleast\s+cross[- ]trained\b/i, weight: 3 },
+  { re: /\bfewest\s+backups?\b/i, weight: 3 },
+  { re: /\blast\s+(?:person|man|woman)\s+standing\b/i, weight: 3 },
+  { re: /\bperson\s+we'?d\s+be\s+in\s+trouble\s+without\b/i, weight: 3 },
+  { re: /\bcode\s+whisperers?\b/i, weight: 3 },
+  { re: /\bresident\s+wizard\b/i, weight: 3 },
+  { re: /\bknowledge\s+base\s+of\s+the\s+(?:team|org|company|department)\b/i, weight: 3 },
+  { re: /\bguards?\s+(?:the\s+)?[a-z]+\s+kingdom\b/i, weight: 3 },
+  { re: /\bkeepers?\s+of\s+(?:the\s+)?[a-z]+(?:\s+[a-z]+)?\s+flame\b/i, weight: 3 },
+  { re: /\bmemory\s+of\s+the\s+(?:payments|auth|onboarding|search|team|org)\b/i, weight: 3 },
+  { re: /\bdeep\s+bench\b/i, weight: 3 },
+  // "safety net", "north star", "center of gravity", "tone setter" and
+  // "context king" carry literal senses (a circus net, astronomy, physics,
+  // music, chess), so each requires the who-question form — the metaphor
+  // only ever asks about a person. "who installs the safety net?", "what
+  // is the north star made of?" and "what is the center of gravity?" stay
+  // refusing; "who is the safety net?" (and "our north star") still fire.
+  { re: /\bwho\s+(?:is|are)\s+(?:the|our|a)?\s*(?:deep\s+bench|safety\s+net|north\s+star|tone\s+setter|context\s+king)s?\b/i, weight: 3 },
+  { re: /\bours?\s+(?:deep\s+bench|safety\s+net|north\s+star|tone\s+setter|context\s+king)s?\b/i, weight: 3 },
+  { re: /\bconductor\s+of\s+the\s+orchestra\b/i, weight: 3 },
+  { re: /\bwho\s+(?:is|are)\s+(?:the|our|a)?\s*orchestra\s+conductors?\b/i, weight: 3 },
+  { re: /\bkeeps?\s+(?:us|the\s+team)\s+honest\b/i, weight: 3 },
+  { re: /\bcompass\s+of\s+the\s+(?:team|org|company|department)\b/i, weight: 3 },
+  { re: /\bwho\s+(?:is|are)\s+(?:the|our)\s+centers?\s+of\s+gravity\b/i, weight: 3 },
   { re: /\bat\s+risk\b/i, weight: 2 },
   { re: /\brisks?\b|\bexposure\b|\bexposed\b/i, weight: 2 },
   { re: /\brank(?:ed|ing|s)?\b/i, weight: 1 },

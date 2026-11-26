@@ -98,17 +98,90 @@
           <div class="grid-3">
             <div class="cell">
               <h3>A person</h3>
-              <p>Open work, sole-contributor pages, pending decisions, with hand-offs.</p>
+              <p>Open work, sole-contributor pages, pending decisions.</p>
             </div>
             <div class="cell">
               <h3>A project</h3>
-              <p>An epic traced from intent through plan and work to code.</p>
+              <p>An epic traced from intent to code.</p>
             </div>
             <div class="cell">
               <h3>A decision</h3>
               <p>What it drives and who it touches.</p>
             </div>
           </div>
+          <figure class="lane-figure">
+            <figcaption>
+              Sample data: the Payments reliability epic, traced from intent
+              to code over recorded links.
+            </figcaption>
+            <div class="lane-scroll" role="region" aria-label="Lane diagram of the Payments reliability epic, scrolls sideways on small screens" tabindex="0">
+              <svg viewBox="0 0 960 292" role="img" aria-labelledby="lane-figure-title">
+                <title id="lane-figure-title">Dependency diagram: pages and decisions specify the epic; work items implement it; pull requests carry the code.</title>
+                <!-- Lane labels -->
+                <text class="lane-label" x="16" y="22">Intent</text>
+                <text class="lane-label" x="256" y="22">Plan</text>
+                <text class="lane-label" x="496" y="22">Work</text>
+                <text class="lane-label" x="736" y="22">Code</text>
+                <!-- Edges: recorded connections only -->
+                <path class="edge" d="M224,146 C240,146 240,146 256,146" />
+                <path class="edge" d="M224,76 C320,104 400,146 496,76" />
+                <path class="edge" d="M224,146 C320,174 400,216 496,216" />
+                <path class="edge" d="M224,216 C330,224 430,168 496,146" />
+                <path class="edge" d="M224,146 C330,118 430,76 496,76" />
+                <path class="edge" d="M704,146 C720,146 720,111 736,111" />
+                <path class="edge" d="M704,216 C720,216 720,181 736,181" />
+                <!-- Intent lane: Confluence pages and decisions -->
+                <g class="node">
+                  <rect x="16" y="48" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="28" y="68">Page</text>
+                  <text class="node-title" x="28" y="88">Payments retry design</text>
+                </g>
+                <g class="node">
+                  <rect x="16" y="118" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="28" y="138">Decision</text>
+                  <text class="node-title" x="28" y="158">Queue vs cron for retries</text>
+                </g>
+                <g class="node">
+                  <rect x="16" y="188" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="28" y="208">Decision</text>
+                  <text class="node-title" x="28" y="228">Idempotency key scope</text>
+                </g>
+                <!-- Plan lane: the Jira epic -->
+                <g class="node">
+                  <rect x="256" y="118" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="268" y="138">PAY-1</text>
+                  <text class="node-title" x="268" y="158">Payments reliability</text>
+                </g>
+                <!-- Work lane: Jira issues -->
+                <g class="node">
+                  <rect x="496" y="48" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="508" y="68">PAY-12</text>
+                  <text class="node-title" x="508" y="88">Fix duplicate charge on retry</text>
+                </g>
+                <g class="node">
+                  <rect x="496" y="118" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="508" y="138">PAY-15</text>
+                  <text class="node-title" x="508" y="158">Add idempotency keys</text>
+                </g>
+                <g class="node">
+                  <rect x="496" y="188" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="508" y="208">PAY-9</text>
+                  <text class="node-title" x="508" y="228">Retry backoff tuning</text>
+                </g>
+                <!-- Code lane: Bitbucket pull requests -->
+                <g class="node">
+                  <rect x="736" y="83" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="748" y="103">pr-31</text>
+                  <text class="node-title" x="748" y="123">Idempotency middleware</text>
+                </g>
+                <g class="node">
+                  <rect x="736" y="153" width="208" height="56" rx="8" />
+                  <text class="node-kind" x="748" y="173">pr-28</text>
+                  <text class="node-title" x="748" y="193">Retry backoff</text>
+                </g>
+              </svg>
+            </div>
+          </figure>
         </div>
       </section>
 

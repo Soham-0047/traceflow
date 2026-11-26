@@ -334,6 +334,30 @@ const EPIC_DOMAIN_PHRASES: RegExp[] = [
   // the unscoped forms stay the people ranking.
   /\bweak\s+spots?\b/i,
   /\bl(?:in|yn)chpins?\b/i,
+  // Session 21: the scoped authority shapes — "who has the final say on
+  // the auth design?", "who owns the payments architecture?", "who guards
+  // the payments kingdom?", "who is the keeper of the auth flame?", "who
+  // is the memory of the payments team?" — anchor that epic's blast
+  // radius exactly like bottleneck/SPOF: the distinctive title token
+  // ("auth", "payments") may fire because the authority phrase carries
+  // the domain. The unscoped forms ("who has the final say?", "who owns
+  // the architecture?") carry no epic token and stay the people ranking.
+  /\bfinal\s+says?\s+on\b/i,
+  // The owns-lane requires a possessive domain token between the verb and
+  // the head noun, the head noun at the question's end ("owns the
+  // payments architecture?") — the bare "who owns that service?" is
+  // ordinary running text (the session-17 boundary), and "who owns the
+  // auth service runbook?" is an org question about a page: a trailing
+  // noun after the head noun disqualifies the phrase.
+  /\bowns?\s+(?:the|our|this)\s+[a-z]+\s+(?:architecture|design|system|code|domain)\s*\??\s*$/i,
+  /\bguards?\s+(?:the\s+)?[a-z]+\s+kingdom\b/i,
+  /\bkeepers?\s+of\s+(?:the\s+)?[a-z]+(?:\s+[a-z]+)?\s+flame\b/i,
+  /\bmemory\s+of\s+the\b/i,
+  /\bdomain\s+experts?\s+(?:on|for|of)\b/i,
+  /\bsubject[- ]matter\s+experts?\s+(?:on|for|of)\b/i,
+  /\bsmes?\s+(?:for|on)\b/i,
+  /\bpower\s+users?\s+(?:of\b|on\s+(?:the\s+)?[a-z])/i,
+  /\b[a-z]+\s+power\s+users?\b/i,
 ];
 /** Words that anchor a question to the decision domain. */
 const DECISION_DOMAIN_WORDS = new Set([

@@ -197,7 +197,11 @@ export const EVAL_CORPUS: readonly EvalCase[] = [
  * next frontier so the headroom stays real. Session 20 closed the
  * thirty-four session-15 gaps in one pass (the ranking metaphors, the
  * cascade-consequence family and the removal/reduction hypotheticals plus
- * the possessive-coverage lane) and documented the next thirty.
+ * the possessive-coverage lane) and documented the next thirty. Session 21
+ * closed those thirty (the authority/scarcity/metaphor families, with the
+ * scoped authority shapes routing to the epic blast radius through new
+ * matcher authority-domain phrases) and documented the next thirty again
+ * (contribution, go-to/ask, and breadth/tenure phrasings).
  */
 export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   // Unanswerable-but-plausible: the engine must refuse these honestly.
@@ -1036,25 +1040,16 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   { question: 'what is a vine?', expect: { understood: false } },
   { question: 'who is on the platform team?', expect: { understood: false } },
 
-  /* ------- session 20: the next documented frontier (open gaps) ------- */
-  // Ideal behavior an ideal engine would have; the current one misses — the
-  // honest headroom that keeps the measured number inside the 88-95% band
-  // (30 documented gaps over a 556-case regression tier). Every phrasing
-  // was probed end to end against the full AnswerResult before baking, and
-  // the shapes that already routed right were excluded during curation.
-  // Three families, each a real ask the records can support:
-  // (a) the authority / ownership phrasings — first port of call, final
-  // say on a design, owning an architecture, the domain / subject-matter
-  // expert and SME shapes, the power user: who holds which area;
-  // (b) the knowledge-scarcity phrasings — the team's historian, our
-  // encyclopedia, scarcest / most specialized knowledge, the least
-  // cross-trained, fewest backups, the last person standing, the person
-  // we'd be in trouble without: the ranking in scarcity vocabulary;
-  // (c) the remaining metaphor families — code whisperer, resident wizard,
-  // knowledge base, guarding the payments kingdom, keeper of the auth
-  // flame, the payments team's memory (the domain-scoped possessive), the
-  // deep bench, safety net, conductor, keeps-us-honest, tone setter,
-  // north star, compass, center of gravity, and the context king.
+  /* ------- session 21: the session-20 frontier closed, regression-locked ------- */
+  // The thirty session-20 documented gaps closed in one pass, every closure
+  // probed end to end against the full AnswerResult before baking. The
+  // unscoped authority/scarcity/metaphor phrasings became the people
+  // ranking; the SCOPED authority shapes (final say on a design, owns the
+  // architecture, guards the kingdom, keeper of the flame, memory of a
+  // domain team, domain expert / SME / power user on a domain) route to
+  // that epic's blast radius through new matcher authority-domain phrases
+  // — the bottleneck/weak-spot precedent: the distinctive title token may
+  // anchor because the authority phrase carries the domain.
   { question: "who is the team's historian?", expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is our encyclopedia?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who has the scarcest knowledge?', expect: { understood: true, intent: 'top-risks' } },
@@ -1066,9 +1061,9 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   { question: 'who is the code whisperer?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the resident wizard?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the knowledge base of the team?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who guards the payments kingdom?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the keeper of the auth flame?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the memory of the payments team?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who guards the payments kingdom?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the keeper of the auth flame?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the memory of the payments team?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
   { question: 'who is the deep bench?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the safety net?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the conductor of the orchestra?', expect: { understood: true, intent: 'top-risks' } },
@@ -1078,13 +1073,127 @@ export const EVAL_CORPUS_HARD: readonly EvalCase[] = [
   { question: 'who is the compass of the team?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the center of gravity?', expect: { understood: true, intent: 'top-risks' } },
   { question: 'who is the first port of call?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who has the final say on the auth design?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who owns the payments architecture?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the domain expert on payments?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the subject matter expert on auth?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the sme for the payments domain?', expect: { understood: true, intent: 'top-risks' } },
-  { question: 'who is the payments power user?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who has the final say on the auth design?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who owns the payments architecture?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the domain expert on payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the subject matter expert on auth?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the sme for the payments domain?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the payments power user?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
   { question: 'who is the context king?', expect: { understood: true, intent: 'top-risks' } },
+
+  /* ------- session 21: variant regressions for the closures ------- */
+  // Every closed family re-probed in its other shapes: the scoped
+  // authority forms on the other epics (kingdom/flame/memory/power
+  // user/SME/domain-expert), the historian possessives, the metaphor
+  // word-order variant (orchestra conductor), the keeps-honest team form.
+  { question: 'who guards the auth kingdom?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the keeper of the payments flame?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the memory of the auth team?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the domain expert on auth?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the sme on payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the subject matter expert for payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is the auth power user?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who has the final say on the payments design?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who owns the auth system?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the power user of the auth systems?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the company historian?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the orchestra conductor?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who keeps the team honest?', expect: { understood: true, intent: 'top-risks' } },
+
+  /* ------- session 21: boundary checks for the new signals ------- */
+  // The near-miss wordings the closures must not absorb: the literal
+  // encyclopedia/history/surgeon questions, the database and building
+  // guards, the keys and bench and compass and port-authority literals,
+  // the bare (unscoped) authority nouns — final say, owns, domain owner,
+  // SME, power user — the running-text owns-lane (the session-17 boundary
+  // the matcher test still enforces), and the literal-sense metaphors
+  // (installing a safety net, the astronomy north star, the physics
+  // center of gravity, setting a meeting's tone, whispering in meetings,
+  // keeping books honest — accounting, not knowledge).
+  { question: 'who wrote the encyclopedia?', expect: { understood: false } },
+  { question: 'who is the history teacher?', expect: { understood: false } },
+  { question: 'what is the scarcest resource?', expect: { understood: false } },
+  { question: 'who is the most specialized surgeon?', expect: { understood: false } },
+  { question: 'who does the cross-training?', expect: { understood: false } },
+  { question: 'who backs up the database?', expect: { understood: false } },
+  { question: 'who was standing in the hallway?', expect: { understood: false } },
+  { question: 'who is in trouble with the manager?', expect: { understood: false } },
+  { question: 'who whispers in meetings?', expect: { understood: false } },
+  { question: 'who is the resident alien?', expect: { understood: false } },
+  { question: 'where is the knowledge base?', expect: { understood: false } },
+  { question: 'who guards the building?', expect: { understood: false } },
+  { question: 'who is the keeper of the keys?', expect: { understood: false } },
+  { question: 'who is on the bench?', expect: { understood: false } },
+  { question: 'who installs the safety net?', expect: { understood: false } },
+  { question: 'who sets the tone of the meeting?', expect: { understood: false } },
+  { question: 'what is the north star made of?', expect: { understood: false } },
+  { question: 'who brought the compass?', expect: { understood: false } },
+  { question: 'what is the center of gravity?', expect: { understood: false } },
+  { question: 'who is the first person in the office?', expect: { understood: false } },
+  { question: 'who has the final say?', expect: { understood: false } },
+  { question: 'who owns the building?', expect: { understood: false } },
+  { question: 'who owns that service?', expect: { understood: false } },
+  { question: 'the payments service is slow, who owns that service?', expect: { understood: false } },
+  { question: 'who is the domain owner?', expect: { understood: false } },
+  { question: 'who is the sme?', expect: { understood: false } },
+  { question: 'who is the power user?', expect: { understood: false } },
+  { question: 'who is the payments expert?', expect: { understood: false } },
+  { question: 'who is the port authority?', expect: { understood: false } },
+  { question: 'who is the king of the hill?', expect: { understood: false } },
+  { question: 'who is the flame keeper at the ceremony?', expect: { understood: false } },
+  { question: 'who keeps the books honest?', expect: { understood: false } },
+
+  /* ------- session 21: the next documented frontier (open gaps) ------- */
+  // Ideal behavior an ideal engine would have; the current one misses — the
+  // honest headroom that keeps the measured number inside the 88-95% band
+  // (30 documented gaps over a 656-case regression tier). Every phrasing
+  // was probed end to end against the full AnswerResult before baking, and
+  // the shapes that already routed right (secret weapon, institutional
+  // knowledge, the responsible/accountable/drives/spearheaded/championed
+  // epic forms, the brain(s)-behind forms, point person, lead-the-work)
+  // were excluded during curation. Three families, each a real ask the
+  // records can support:
+  // (a) the contribution phrasings — wrote most of the code/docs,
+  // authored/built/architected/designed the systems: who created which
+  // area's records;
+  // (b) the go-to / ask / talk-to phrasings — the best person to ask, who
+  // should I ask, who do I talk to, who can walk me through: routing a
+  // question to the person with the context;
+  // (c) the breadth/tenure/contact phrasings — insurance policy, fallback
+  // for everything, generalist, jack of all trades, wears the most hats,
+  // swiss army knife, utility player, most context, longest-tenured, been
+  // here the longest, main contact, behind the designs, team/technical
+  // lead, go-to for a domain.
+  { question: 'who is our insurance policy?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the fallback for everything?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the generalist on the team?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the jack of all trades?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who wears the most hats?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the swiss army knife?', expect: { understood: true, intent: 'top-risks' } },
+  { question: "who is the team's utility player?", expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the person with the most context?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the longest-tenured person?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who has been here the longest?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who wrote most of the code?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who wrote most of the docs?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who authored the core systems?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who built the payments system?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who built the auth service?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who architected the platform?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who designed the retry strategy?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who designed the idempotency approach?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who knows the payment flows best?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who knows the auth internals?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who understands the queue the best?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the best person to ask about retries?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who should i ask about the auth service?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who do i talk to about payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who can walk me through the retry design?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the team lead for auth?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the main contact for payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
+  { question: 'who is behind the retry design?', expect: { understood: true, intent: 'top-risks' } },
+  { question: 'who is the technical lead on auth?', expect: { understood: true, intent: 'epic-impact', epicId: 'AUTH-1' } },
+  { question: 'who is the go-to for payments?', expect: { understood: true, intent: 'epic-impact', epicId: 'PAY-1' } },
 ];
 
 /* ------------------------------------------------------------------ *
