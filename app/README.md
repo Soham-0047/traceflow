@@ -41,9 +41,13 @@ and resource is cross-checked by `npm run forge:check` in CI.
 
 ## One-time setup (needs your Atlassian developer site; cannot be done from CI)
 
-1. Install the Forge CLI (`npm install -g @forge/cli`) and log in (`forge login`).
-2. From this folder run `forge register`. It writes the real id into `app.id`;
-   `npm run forge:manifest` keeps it from then on.
+1. Use Node **22.23.4+ or 24.22.1+** (the Forge CLI 15 refuses older: `nvm install 22 && nvm use 22`), then
+   install the Forge CLI (`npm install -g @forge/cli@15`) and log in (`forge login`, with an
+   Atlassian API token from id.atlassian.com → Security → API tokens).
+2. From this folder run `forge register`. It writes the real id into `app.id`, but it
+   also re-wraps the long description strings, so run `npm run forge:manifest` from the
+   repo root right after: it restores the generated layout and keeps the id from then on
+   (otherwise `forge:check` fails with "manifest is stale"). Commit the id.
 3. From the repo root: `npm ci && npm run forge:build && npm run forge:check`.
 4. From this folder: `forge deploy --non-interactive -e development`, then
    `forge install --site <your-site>.atlassian.net --product jira --environment development`.

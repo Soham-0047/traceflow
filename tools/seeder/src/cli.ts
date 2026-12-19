@@ -44,6 +44,11 @@ function readEnv(): { config: SeederConfig; map: Record<string, string> } {
 }
 
 async function main(): Promise<void> {
+  if (typeof fetch !== 'function') {
+    // Node 16 and older have no global fetch; the repo needs Node 20+ (package.json engines, .nvmrc).
+    console.error(`The seeder needs Node 20 or newer; this shell runs Node ${process.version}. Run \`nvm use\` in the repo root, then retry.`);
+    process.exit(1);
+  }
   const apply = process.argv.includes('--apply');
   const { config, map } = readEnv();
   const client = new AtlassianClient(config);
@@ -73,7 +78,9 @@ async function main(): Promise<void> {
             ? `${op.key} (${op.summary})`
             : op.op === 'transition-issue'
               ? `${op.key} (${op.summary}) to done`
-              : `${op.key} (${op.summary}) -> "${op.pageTitle}"`;
+              : op.op === 'set-parent'
+                ? `${op.key} (${op.summary}) -> epic "${op.parentSummary}"`
+                : `${op.key} (${op.summary}) -> "${op.pageTitle}"`;
     console.log(`  - ${op.op}: ${detail}`);
   }
 
@@ -83,7 +90,7 @@ async function main(): Promise<void> {
   }
 
   console.log('\nApplying...');
-  const log = await client.apply(ops, map);
+  const log = await client.apply(ops, map, state);
   for (const line of log) console.log(`  ${line}`);
   console.log(`\nDone: ${log.length} record(s) touched. Re-run any time; it will not duplicate.`);
 }

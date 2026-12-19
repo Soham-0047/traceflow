@@ -15,7 +15,8 @@
  *     exports the named function; rovo:mcp tools and the agent's actions are
  *     declared actions; the Custom UI build is a directory with an index.html
  *     that loads nothing from outside Atlassian; no external permissions (Runs
- *     on Atlassian eligibility).
+ *     on Atlassian eligibility); app/tsconfig.json does not set noEmit (the
+ *     Forge bundler's ts-loader reads it and would emit nothing).
  *
  * Needs `npm run build` first (the engine for step 1, the Custom UI for step 2).
  */
@@ -113,6 +114,25 @@ for (const resource of manifest.resources ?? []) {
 
 if (manifest.permissions?.external) fail('permissions.external is set: the app would leave Runs on Atlassian');
 else ok('no external permissions (Runs on Atlassian eligible)');
+
+// The Forge CLI bundles the backend with webpack + ts-loader using app/tsconfig.json
+// (@forge/bundler config/common.js). `noEmit: true` there makes ts-loader fail every
+// handler with "TypeScript emitted no output" at `forge deploy`; the typecheck script
+// passes --noEmit on its own command line instead. Found in session 22 by running
+// @forge/bundler's own webpack config on app/src/backend.
+const appTsconfig = readFileSync(join(appDir, 'tsconfig.json'), 'utf8');
+if (/"noEmit"\s*:\s*true/.test(appTsconfig)) {
+  fail('app/tsconfig.json sets noEmit: true, which breaks the Forge bundler (ts-loader emits nothing at forge deploy)');
+} else ok('app/tsconfig.json lets the Forge bundler (ts-loader) emit the backend');
+
+// `forge lint` (the first step of `forge deploy`) walks app/src and skips only what
+// app/.gitignore lists; the repo-root .gitignore is invisible to it. Without the
+// entry it parses the minified Custom UI build against app/tsconfig.json and aborts
+// the deploy ("that TSConfig does not include this file"). Found in session 22.
+const appGitignore = existsSync(join(appDir, '.gitignore')) ? readFileSync(join(appDir, '.gitignore'), 'utf8') : '';
+if (!appGitignore.split('\n').some((line) => line.trim() === 'src/frontend/build')) {
+  fail('app/.gitignore must list src/frontend/build, or forge lint parses the built Custom UI and aborts forge deploy');
+} else ok('app/.gitignore keeps the built Custom UI out of forge lint');
 
 if (String(manifest.app?.id ?? '').includes('REPLACE_AFTER_FORGE_REGISTER')) {
   console.log('\n  note  app.id is still the placeholder: run `forge register` in app/ (app/README.md)');

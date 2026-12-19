@@ -11,6 +11,8 @@ export interface SiteIssueState {
   summary: string;
   statusCategory: 'new' | 'indeterminate' | 'done';
   assigneeAccountId?: string;
+  /** Key of the issue's parent (its epic), from Jira's `parent` field. */
+  parentKey?: string;
 }
 
 export interface SitePageState {
@@ -30,6 +32,8 @@ export type SeedOp =
   | { op: 'create-issue'; issue: SeedIssue }
   | { op: 'assign-issue'; key: string; accountId: string; summary: string }
   | { op: 'transition-issue'; key: string; summary: string }
+  /** Attach an existing issue to its epic; the epic key is resolved at apply time (it may be created in the same run). */
+  | { op: 'set-parent'; key: string; summary: string; parentSummary: string }
   | { op: 'link-issue-to-page'; key: string; summary: string; pageTitle: string };
 
 export interface SeedOptions {
@@ -54,11 +58,20 @@ export function planSeed(story: SeedStory, state: SiteState, options: SeedOption
   }
 
   const issueBySummary = new Map(state.issues.map((i) => [i.summary, i]));
-  const createdSummaries = new Set<string>();
-  for (const issue of story.issues) {
-    if (issueBySummary.has(issue.summary)) continue;
+  // Epics first: a child is created with its `parent` set, so its epic must already exist.
+  const toCreate = story.issues.filter((issue) => !issueBySummary.has(issue.summary));
+  for (const issue of [...toCreate.filter((i) => i.type === 'epic'), ...toCreate.filter((i) => i.type !== 'epic')]) {
     ops.push({ op: 'create-issue', issue });
-    createdSummaries.add(issue.summary);
+  }
+
+  // The engine reads epic membership from Jira's `parent` field; an existing child
+  // that is not attached to its epic (or an epic created in this run) gets attached.
+  for (const issue of story.issues) {
+    const existing = issueBySummary.get(issue.summary);
+    if (!existing || !issue.epicSummary) continue;
+    const epic = issueBySummary.get(issue.epicSummary);
+    if (epic && existing.parentKey === epic.key) continue;
+    ops.push({ op: 'set-parent', key: existing.key, summary: existing.summary, parentSummary: issue.epicSummary });
   }
 
   for (const issue of story.issues) {

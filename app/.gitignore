@@ -1,0 +1,3 @@
+# forge lint reads only this file to skip paths when run from app
+# keep the built Custom UI out of the lint
+src/frontend/build

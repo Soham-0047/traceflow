@@ -10,7 +10,7 @@
 #   2. forge register  -> writes the real app id into app.id below (kept by the script)
 #   3. npm run forge:build && cd app && forge deploy --non-interactive -e development
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_AFTER_FORGE_REGISTER
+  id: ari:cloud:ecosystem::app/e970260b-6445-4085-b58e-a256349434ec
   runtime:
     name: nodejs24.x
 modules:

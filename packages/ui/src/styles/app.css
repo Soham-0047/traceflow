@@ -93,7 +93,10 @@ main:focus-visible { outline: none; }
 
 /* Workspace: rail, main, evidence */
 .workspace { max-width: var(--container); margin-inline: auto; padding: var(--space-lg); display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 23rem); gap: var(--space-xl); align-items: start; }
-.workspace-single { grid-template-columns: minmax(0, 1fr); }
+/* Two classes, so the single column also wins over the width rules below: at
+   60–72rem (the Jira global-page frame is ~1110px) `.workspace` alone came later
+   and squeezed every single-column view into the 15rem rail track. */
+.workspace.workspace-single { grid-template-columns: minmax(0, 1fr); }
 .rail { position: sticky; top: calc(56px + var(--space-lg)); }
 .rail-title, .section-title { font-size: var(--text-title); font-weight: 600; margin-bottom: var(--space-xs); }
 .section-title { margin-top: var(--space-xl); }

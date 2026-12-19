@@ -15,7 +15,11 @@ const fullySeededState = (): SiteState => {
     summary: issue.summary,
     statusCategory: issue.status === 'done' ? ('done' as const) : ('indeterminate' as const),
     assigneeAccountId: issue.fictionalAssignee ? map[issue.fictionalAssignee] : undefined,
+    parentKey: undefined as string | undefined,
   }));
+  for (const [i, issue] of story.issues.entries()) {
+    if (issue.epicSummary) issues[i].parentKey = issues.find((x) => x.summary === issue.epicSummary)!.key;
+  }
   const remoteLinks: Record<string, string[]> = {};
   for (const issue of story.issues) {
     const key = issues.find((i) => i.summary === issue.summary)!.key;
@@ -86,6 +90,24 @@ describe('planSeed', () => {
       summary: 'Fix duplicate charge on retry',
       pageTitle: 'Decision: queue vs cron for retries',
     });
+  });
+
+  it('creates epics before their children, so each child can be created inside its epic', () => {
+    const creates = planSeed(story, emptyState, { map }).filter((op) => op.op === 'create-issue');
+    const firstChild = creates.findIndex((op) => op.op === 'create-issue' && op.issue.type !== 'epic');
+    const lastEpic = creates.map((op) => op.op === 'create-issue' && op.issue.type === 'epic').lastIndexOf(true);
+    expect(lastEpic).toBeGreaterThanOrEqual(0);
+    expect(lastEpic).toBeLessThan(firstChild);
+  });
+
+  it('attaches an existing child that lost its epic (Jira parent field), and only that one', () => {
+    const state = fullySeededState();
+    const child = state.issues.find((i) => i.summary === 'Add idempotency keys')!;
+    child.parentKey = undefined;
+    const ops = planSeed(story, state, { map });
+    expect(ops).toEqual([
+      { op: 'set-parent', key: child.key, summary: 'Add idempotency keys', parentSummary: 'Payments reliability' },
+    ]);
   });
 
   it('leaves unmapped people unassigned instead of guessing', () => {

@@ -78,6 +78,9 @@ const origin = `http://127.0.0.1:${port}`;
 // forced demo states, at the two widths the visual review used.
 const DESKTOP = { width: 1280, height: 900 };
 const PHONE = { width: 390, height: 844 };
+// The Jira global-page frame is ~1110px wide, inside the 60-72rem band where the
+// three-column workspace rule once beat .workspace-single (session 22).
+const JIRA_FRAME = { width: 1110, height: 900 };
 const audits = [
   { label: 'landing', url: '/', viewport: DESKTOP },
   { label: 'landing', url: '/', viewport: PHONE },
@@ -103,6 +106,9 @@ const audits = [
   { label: 'demo loading state', url: '/demo/?demo=loading', viewport: DESKTOP },
   { label: 'demo empty state', url: '/demo/?demo=empty', viewport: DESKTOP },
   { label: 'demo error state', url: '/demo/?demo=error', viewport: DESKTOP },
+  { label: 'demo overview', url: '/demo/#/overview', viewport: JIRA_FRAME },
+  { label: 'demo people', url: '/demo/#/people', viewport: JIRA_FRAME },
+  { label: 'demo impact', url: '/demo/#/impact', viewport: JIRA_FRAME },
 ];
 
 const AXE_OPTIONS = {
@@ -153,6 +159,24 @@ try {
       console.log(`  FAIL  ${where}`);
       console.log(`        rendered-nothing: <main> has no text content (asset 404 or app crashed)`);
       if (pageErrors.length > 0) console.log(`        first error: ${pageErrors[0].split('\n')[0]}`);
+      await page.close();
+      continue;
+    }
+    // Layout: a single-column workspace must give .main its whole content box.
+    // A cascade bug once squeezed it into the 15rem rail track at 60-72rem.
+    const squeezed = await page.evaluate(() => {
+      const ws = document.querySelector('.workspace-single');
+      // Only the data views' .main; the loading/empty/error states keep a 42rem measure by design.
+      const main = ws && ws.querySelector(':scope > .main');
+      if (!ws || !main) return null;
+      const style = getComputedStyle(ws);
+      const inner = ws.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return main.getBoundingClientRect().width < inner * 0.9 ? `${Math.round(main.getBoundingClientRect().width)}px of ${Math.round(inner)}px` : null;
+    });
+    if (squeezed) {
+      violations += 1;
+      console.log(`  FAIL  ${where}`);
+      console.log(`        layout: the single-column view uses only ${squeezed} of its workspace`);
       await page.close();
       continue;
     }
