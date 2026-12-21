@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy: TraceFlow</title>
+    <meta name="description" content="What the TraceFlow Forge app reads, what it stores, for how long, and where." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="container mast-inner">
+        <a class="wordmark" href="./">TraceFlow</a>
+        <nav aria-label="Site">
+          <a href="./">Home</a>
+          <a href="./terms.html">Terms</a>
+          <a class="action" href="./demo/">Try the demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="band">
+        <div class="container">
+          <h1>Privacy policy</h1>
+          <p class="quiet">Last updated 21 December 2026.</p>
+
+          <h2>What TraceFlow reads</h2>
+          <p>
+            TraceFlow is a Forge app. It reads Jira issues, Confluence pages and their version
+            history, and the display names of the people on those records. Every read runs as the
+            person using the app, so it only sees what that person is already allowed to see.
+          </p>
+          <p>Its permissions: <span class="num">read:jira-work</span>, <span class="num">read:jira-user</span>, <span class="num">read:page:confluence</span> and <span class="num">storage:app</span>.</p>
+
+          <h2>What it stores, and for how long</h2>
+          <p>
+            To keep repeat visits fast, TraceFlow caches the records it read in Forge storage,
+            filed under the viewer’s Atlassian account ID. Each cached copy expires after five
+            minutes and is never shown to anyone else.
+          </p>
+
+          <h2>Where your data goes</h2>
+          <p>
+            Nowhere outside Atlassian. The app runs on Atlassian’s Forge platform and has no
+            permission to contact any outside server. There is no analytics, tracking or
+            advertising, and nothing is sold or shared.
+          </p>
+          <p>
+            If you use the TraceFlow Risk Analyst agent in Rovo, Atlassian’s Rovo processes your
+            question and TraceFlow’s answer under Atlassian’s own terms.
+          </p>
+
+          <h2>Logs</h2>
+          <p>
+            When something fails, the app writes a diagnostic line to Atlassian’s Forge logs. A
+            line can name a record or an account ID, so the problem can be traced. Atlassian
+            keeps these logs under its Forge retention rules.
+          </p>
+
+          <h2>Questions</h2>
+          <p>
+            Open an issue at
+            <a href="https://github.com/Soham-0047/traceflow/issues">github.com/Soham-0047/traceflow/issues</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="container foot-inner">
+        <p class="wordmark">TraceFlow</p>
+        <nav aria-label="Footer">
+          <a href="./demo/">Demo</a>
+          <a href="https://github.com/Soham-0047/traceflow">Source</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </nav>
+        <p class="quiet">Codegeist 2026 entry by Soham-0047.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -84,6 +84,10 @@ const JIRA_FRAME = { width: 1110, height: 900 };
 const audits = [
   { label: 'landing', url: '/', viewport: DESKTOP },
   { label: 'landing', url: '/', viewport: PHONE },
+  { label: 'privacy', url: '/privacy.html', viewport: DESKTOP },
+  { label: 'privacy', url: '/privacy.html', viewport: PHONE },
+  { label: 'terms', url: '/terms.html', viewport: DESKTOP },
+  { label: 'terms', url: '/terms.html', viewport: PHONE },
   { label: 'demo overview', url: '/demo/#/overview', viewport: DESKTOP },
   { label: 'demo overview', url: '/demo/#/overview', viewport: PHONE },
   { label: 'demo people', url: '/demo/#/people', viewport: DESKTOP },
